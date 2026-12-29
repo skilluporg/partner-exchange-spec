@@ -1,0 +1,19 @@
+# docker compose up --build
+services:
+  mock:
+    build:
+      context: .
+      dockerfile: mock/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      # A public example secret. It is not valid anywhere else.
+      MOCK_SECRET: ${MOCK_SECRET:-whsec_testOnlyNotValidAnywhere00000000}
+      MOCK_FAIL_STATUS: ${MOCK_FAIL_STATUS:-}
+      MOCK_FAIL_COUNT: ${MOCK_FAIL_COUNT:-}
+      MOCK_RETRY_AFTER: ${MOCK_RETRY_AFTER:-}
+      MOCK_LOG_BODIES: ${MOCK_LOG_BODIES:-}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ping')"]
+      interval: 2s
+      retries: 15

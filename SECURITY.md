@@ -1,6 +1,6 @@
 # Security
 
-This repository holds a specification, sample payloads and test tools. It contains no secrets or production endpoints. Example secrets use the `whsec_test_` prefix and are not valid anywhere.
+This repository holds a specification, sample payloads and test tools. It contains no secrets or production endpoints. Example secrets start with `whsec_test` and are not valid anywhere.
 
 ## Reporting a vulnerability
 
