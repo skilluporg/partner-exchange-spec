@@ -1,0 +1,5 @@
+# Enums that are meant to exist on one side only. Give a reason for each.
+#   openapi_only:
+#     SomeEnum: why GraphQL doesn't need it
+openapi_only: {}
+graphql_only: {}

@@ -1,0 +1,16 @@
+# Placeholder schema used to build and test the CI checks.
+# It will be replaced by the real v1.0.0 specification.
+
+type Query {
+  example(id: ID!): Example
+}
+
+type Example {
+  id: ID!
+  status: ExampleStatus!
+}
+
+enum ExampleStatus {
+  OPEN
+  CLOSED
+}
