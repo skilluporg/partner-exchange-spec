@@ -1,0 +1,17 @@
+extends: spectral:oas
+functionsDir: ./ci/spectral-functions
+functions:
+  - namedEnum
+rules:
+  operation-operationId: error
+  info-contact: off
+  operation-tags: off
+  # Every party hosts its own routes, so the contract names no server.
+  oas3-api-servers: off
+  named-enum:
+    description: Enums must be named components, so they can be compared with GraphQL.
+    severity: error
+    resolved: false
+    given: $..enum
+    then:
+      function: namedEnum

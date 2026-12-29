@@ -1,0 +1,58 @@
+# Placeholder contract used to build and test the CI checks.
+# It will be replaced by the real v1.0.0 specification.
+openapi: 3.1.0
+info:
+  title: Partner Exchange Events (placeholder)
+  version: 0.0.0-placeholder
+  description: Synthetic example. Not a stable contract.
+  license:
+    name: Apache 2.0
+    identifier: Apache-2.0
+paths:
+  /v1/examples/{exampleId}/status:
+    post:
+      operationId: example_status_changed
+      description: The status of an example changed.
+      parameters:
+        - name: exampleId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleStatusChanged'
+      responses:
+        '202':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+components:
+  schemas:
+    ExampleStatus:
+      type: string
+      enum: [OPEN, CLOSED]
+    ExampleStatusChanged:
+      type: object
+      required: [exampleId, status]
+      properties:
+        exampleId:
+          type: string
+        status:
+          $ref: '#/components/schemas/ExampleStatus'
+        note:
+          type: string
+    Receipt:
+      type: object
+      required: [receivedAt]
+      properties:
+        receivedAt:
+          type: string
+          format: date-time
+        reference:
+          type: string
