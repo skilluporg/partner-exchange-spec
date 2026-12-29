@@ -46,6 +46,8 @@ jobs:
         run: ci/node_modules/.bin/spectral lint openapi/events.openapi.yaml --ruleset .spectral.yaml
 
       - name: Breaking changes
+        env:
+          BASE_BRANCH: ${{ github.base_ref }} # empty on a push, which compares with main
         run: uv run --project ci bash ci/breaking.sh
 
       - name: Enums match

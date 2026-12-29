@@ -9,7 +9,7 @@ The `spec-checks` workflow runs these on every pull request. You can run them on
 | `breaking.sh` | A change that breaks the OpenAPI contract, including a removed property |
 | `check_enums.py` | An enum that differs between OpenAPI and GraphQL, or exists on one side only (see `enum-check.yaml`) |
 
-`breaking.sh` compares with the latest `v*` tag, or with `origin/main` when there is no tag. It does not check the GraphQL schema for breaking changes.
+`breaking.sh` compares with the latest `v*` tag. When there is no tag, it compares with the branch a pull request targets, or with `origin/main`. To do the same on your machine, set `BASE_BRANCH`, for example `BASE_BRANCH=release/1.0.0`. It does not check the GraphQL schema for breaking changes.
 
 ## Run locally
 

@@ -2,7 +2,8 @@
 # Fail when the contract has a breaking change.
 #
 #   ci/breaking.sh                compare the working tree with the latest release
-#                                 tag, or with origin/main when there is no tag
+#                                 tag. With no tag, compare with origin/$BASE_BRANCH
+#                                 (the target of a pull request), or origin/main
 #   ci/breaking.sh BASE HEAD      compare two folders
 set -euo pipefail
 
@@ -29,7 +30,7 @@ if [ "$#" -eq 2 ]; then
 elif [ "$#" -eq 0 ]; then
   head="$(cd "$ci_dir/.." && pwd)"
   ref="$(git -C "$head" tag --list 'v*' --sort=-version:refname | head -n 1)"
-  ref="${ref:-origin/main}"
+  ref="${ref:-origin/${BASE_BRANCH:-main}}"
   echo "Comparing with $ref"
   tmp="$(mktemp -d)"
   git -C "$head" worktree add --quiet --detach "$tmp/base" "$ref"
