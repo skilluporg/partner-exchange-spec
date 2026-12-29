@@ -222,3 +222,22 @@ def test_git_base_is_the_latest_release_tag_else_main(contract):
     against_tag = run("bash", repo / "ci/breaking.sh", cwd=repo)
     assert against_tag.returncode == 0, against_tag.stdout + against_tag.stderr
     assert "v0.2.0" in against_tag.stdout
+
+
+def test_pull_request_is_compared_with_its_target_branch(contract, monkeypatch):
+    """main may have no spec yet while pull requests go to a release branch."""
+    repo = contract("repo")
+    shutil.copytree(CI, repo / "ci", ignore=shutil.ignore_patterns("node_modules", ".venv", "tests"))
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "add", "ci")
+    git(repo, "commit", "-qm", "no spec yet")
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "spec")
+    git(repo, "update-ref", "refs/remotes/origin/release/1.0.0", "HEAD")
+    edit_spec(repo, remove_property("ExampleStatusChanged", "note"))
+
+    monkeypatch.setenv("BASE_BRANCH", "release/1.0.0")
+    result = run("bash", repo / "ci/breaking.sh", cwd=repo)
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert "origin/release/1.0.0" in result.stdout
