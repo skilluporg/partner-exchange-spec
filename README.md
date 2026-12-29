@@ -28,6 +28,14 @@ mock/         A mock receiver and sender for local testing
 docs/         Integration guide
 ```
 
+## Try the mock
+
+```bash
+docker compose up --build
+```
+
+Then see [mock/README.md](mock/README.md) to send it signed events.
+
 ## Versioning
 
 Releases are tagged with [semantic versions](https://semver.org) (`v1.2.0`). Within a major version nothing is removed, renamed or retyped, and new fields are always optional. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full rules.

@@ -53,3 +53,19 @@ jobs:
 
       - name: Test the checks
         run: uv run --project ci pytest -q ci/tests
+
+      - name: Test the mock
+        run: |
+          uv sync --project mock --locked
+          uv run --project mock pytest -q mock/tests
+          uv export --project mock --no-dev --frozen --no-emit-project -q -o mock/requirements.txt
+          git diff --exit-code mock/requirements.txt
+
+      - name: Run the mock in Docker
+        run: |
+          docker compose up --build --detach --wait
+          docker compose exec -T mock python -m mock.send \
+            --url http://localhost:8000/v1/ping \
+            --secret whsec_testOnlyNotValidAnywhere00000000 \
+            --event examples/ping.json
+          docker compose down

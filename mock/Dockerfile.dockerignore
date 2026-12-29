@@ -1,0 +1,6 @@
+**
+!mock/**
+!examples/**
+!openapi/**
+mock/.venv
+**/__pycache__
