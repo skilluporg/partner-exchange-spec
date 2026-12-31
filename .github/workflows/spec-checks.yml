@@ -70,4 +70,6 @@ jobs:
             --url http://localhost:8000/v1/ping \
             --secret whsec_testOnlyNotValidAnywhere00000000 \
             --event examples/ping.json
+          uv run --project conformance --locked pytest conformance -p no:cacheprovider \
+            --base-url http://localhost:8000 --secret whsec_testOnlyNotValidAnywhere00000000
           docker compose down
