@@ -58,6 +58,8 @@ MOCK_FAIL_STATUS=503 MOCK_FAIL_COUNT=2 MOCK_RETRY_AFTER=5 docker compose up --bu
 
 The first two signed requests get 503, then they succeed. `MOCK_FAIL_COUNT=0` fails every time.
 
+`MOCK_FAIL_STATUS` accepts only `429` or `503`; with any other value the mock does not start.
+
 ## Secrets
 
 A secret is `whsec_` followed by base64: letters, digits, `+` and `/`. The mock refuses anything else, because some libraries can't read it.
